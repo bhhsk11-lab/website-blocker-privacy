@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy – Website Blocker for Chrome</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0b1120;
+      --surface:  #111827;
+      --border:   rgba(148,163,184,0.15);
+      --accent:   #3b82f6;
+      --text:     #e2e8f0;
+      --muted:    #94a3b8;
+      --ok:       #22c55e;
+      --warn:     #f59e0b;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    /* ── Header ── */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 48px 24px 40px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(59,130,246,0.12);
+      border: 1px solid rgba(59,130,246,0.35);
+      color: #93c5fd;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      font-size: clamp(24px, 5vw, 36px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+    }
+
+    header h1 span { color: var(--accent); }
+
+    .meta {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* ── Layout ── */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* ── Summary cards ── */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 48px;
+    }
+
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
+    .summary-card .icon {
+      font-size: 22px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .summary-card h3 {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .summary-card p {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .ok-border   { border-color: rgba(34,197,94,0.35); }
+    .warn-border { border-color: rgba(245,158,11,0.35); }
+
+    /* ── Sections ── */
+    section {
+      margin-bottom: 40px;
+    }
+
+    section h2 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #f1f5f9;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    section h2 .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      background: rgba(59,130,246,0.15);
+      color: #93c5fd;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    p + p { margin-top: 10px; }
+
+    /* ── Highlight box ── */
+    .highlight {
+      background: rgba(59,130,246,0.08);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-size: 14px;
+      color: #bfdbfe;
+    }
+
+    .highlight strong { color: #e0f2fe; }
+
+    /* ── Table ── */
+    .perm-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 14px;
+    }
+
+    .perm-table th {
+      text-align: left;
+      padding: 8px 12px;
+      background: rgba(15,23,42,0.8);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .perm-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--text);
+    }
+
+    .perm-table tr:last-child td { border-bottom: none; }
+    .perm-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+    .perm-name {
+      font-family: ui-monospace, "Fira Code", monospace;
+      color: #93c5fd;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    /* ── Contact ── */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 26px;
+      text-align: center;
+    }
+
+    .contact-box p { color: var(--muted); font-size: 14px; }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 28px 24px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="badge">🔒 Privacy Policy</div>
+  <h1>Website Blocker <span>for Chrome</span></h1>
+  <p class="meta">Last updated: June 2025 &nbsp;·&nbsp; Effective immediately upon installation</p>
+</header>
+
+<div class="container">
+
+  <!-- Quick summary cards -->
+  <div class="summary-grid">
+    <div class="summary-card ok-border">
+      <span class="icon">🚫</span>
+      <h3>No data collected</h3>
+      <p>We never collect, store, or see any of your personal data or browsing history.</p>
+    </div>
+    <div class="summary-card ok-border">
+      <span class="icon">🔐</span>
+      <h3>No third-party sharing</h3>
+      <p>Your blocklist and settings are never sold or shared with any third party.</p>
+    </div>
+    <div class="summary-card warn-border">
+      <span class="icon">📸</span>
+      <h3>Screenshots (optional)</h3>
+      <p>Only if you configure an NSFW server. Screenshots go only to your own server — never to us.</p>
+    </div>
+    <div class="summary-card ok-border">
+      <span class="icon">💾</span>
+      <h3>Local-first storage</h3>
+      <p>All settings stay on your device. Drive sync is optional and end-to-end encrypted.</p>
+    </div>
+  </div>
+
+  <!-- 1. Overview -->
+  <section>
+    <h2><span class="num">1</span> Overview</h2>
+    <p>
+      <strong>Website Blocker for Chrome</strong> ("the extension", "we", "our") is a browser extension
+      that lets you block websites by domain or keyword. This Privacy Policy explains what data the
+      extension accesses, why, and what happens to it.
+    </p>
+    <p>
+      The developer of this extension does <strong>not</strong> operate any backend server,
+      does not collect analytics, and has no ability to view your blocklist, browsing history,
+      or any other personal information.
+    </p>
+  </section>
+
+  <!-- 2. Data we access -->
+  <section>
+    <h2><span class="num">2</span> Data the extension accesses</h2>
+
+    <p><strong>Blocked sites list and keywords</strong> — stored locally on your device using
+    <code>chrome.storage.local</code>. This data never leaves your device unless you enable
+    optional Google Drive sync (see §4).</p>
+
+    <p><strong>Tab URLs and favicons</strong> — the extension reads the URL of your active tab
+    to determine whether it should be blocked. URLs are compared locally against your blocklist
+    and are never transmitted to any server controlled by the developer.</p>
+
+    <p><strong>Page screenshots (optional, user-configured)</strong> — if you enable the optional
+    NSFW auto-scanner and enter your own server URL in the options page, the extension will
+    periodically capture a screenshot of the visible tab and send it to <em>your own server</em>
+    at the URL you specified. The developer has no access to these screenshots. No screenshot
+    is ever sent to any server controlled by the developer.</p>
+
+    <div class="highlight">
+      <strong>Key point:</strong> The NSFW scanner is entirely user-configured. You supply your
+      own server URL (e.g. a Hugging Face Space you control). Screenshots go only to that URL.
+      The developer receives nothing. If you do not configure a server URL, no screenshots
+      are ever taken.
+    </div>
+  </section>
+
+  <!-- 3. Permissions -->
+  <section>
+    <h2><span class="num">3</span> Why each permission is needed</h2>
+    <table class="perm-table">
+      <thead>
+        <tr>
+          <th>Permission</th>
+          <th>Why it's needed</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="perm-name">storage</td>
+          <td>Saves your blocklist, keywords, and preferences locally between sessions.</td>
+        </tr>
+        <tr>
+          <td class="perm-name">tabs</td>
+          <td>Reads the active tab URL to check whether it should be blocked. URLs are never transmitted externally.</td>
+        </tr>
+        <tr>
+          <td class="perm-name">activeTab</td>
+          <td>Reads the URL and favicon of the tab you're on when you open the popup.</td>
+        </tr>
+        <tr>
+          <td class="perm-name">declarativeNetRequest</td>
+          <td>Applies blocking rules to prevent blocked domains from loading. Rules are generated locally from your own list.</td>
+        </tr>
+        <tr>
+          <td class="perm-name">scripting</td>
+          <td>Captures tab screenshots for the optional NSFW scanner and injects blocking overlays. Only runs when you have configured your own NSFW server.</td>
+        </tr>
+        <tr>
+          <td class="perm-name">contextMenus</td>
+          <td>Adds a right-click "Block this site" option for quick blocking.</td>
+        </tr>
+        <tr>
+          <td class="perm-name">alarms</td>
+          <td>Schedules periodic Google Drive sync (every 15 min) and the optional NSFW tab scan (every 12 sec). Required because MV3 service workers do not persist.</td>
+        </tr>
+        <tr>
+          <td class="perm-name">identity</td>
+          <td>Launches the Google OAuth2 flow so you can optionally connect your own Google Drive to sync your blocklist. No Google account data is read.</td>
+        </tr>
+        <tr>
+          <td class="perm-name">webNavigation</td>
+          <td>Catches navigations through redirects or iframes that <code>tabs.onUpdated</code> alone may miss, so blocking is applied consistently.</td>
+        </tr>
+        <tr>
+          <td class="perm-name">&lt;all_urls&gt;</td>
+          <td>Required because blocked domains are chosen by the user at runtime and cannot be declared in advance. No page content is ever read or transmitted by the developer.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 4. Google Drive sync -->
+  <section>
+    <h2><span class="num">4</span> Optional Google Drive sync</h2>
+    <p>
+      If you choose to enable Google Drive sync, your blocklist is encrypted on your device
+      using AES-256-GCM with a key derived from a password you set, then stored in a private
+      <code>appDataFolder</code> on your own Google Drive account. This folder is not visible
+      to other apps or the developer.
+    </p>
+    <p>
+      The extension requests only the <code>drive.appdata</code> scope — the most restricted
+      Drive scope available. It cannot read, modify, or delete any of your other Drive files.
+    </p>
+    <p>
+      Google Drive sync is entirely optional. If you never connect a Google account,
+      no Google services are contacted.
+    </p>
+  </section>
+
+  <!-- 5. Optional NSFW scanner -->
+  <section>
+    <h2><span class="num">5</span> Optional NSFW auto-scanner</h2>
+    <p>
+      The extension includes an optional NSFW content detection feature. It is <strong>disabled
+      by default</strong> and only activates if you enter a server URL in the Options page.
+    </p>
+    <p>
+      When enabled, the extension captures a screenshot of your active browser tab every 12 seconds
+      and sends it as a base64-encoded PNG to the server URL <em>you configured</em>. The server
+      analyses the image and returns a verdict (safe / NSFW). If NSFW content is detected, the
+      site is automatically added to your blocklist.
+    </p>
+    <div class="highlight">
+      <strong>Your server, your data.</strong> The developer does not operate or have access to
+      any NSFW detection server. Screenshots are sent exclusively to the URL you provide
+      (for example, your own Hugging Face Space). The developer never receives, stores,
+      or processes any screenshots.
+    </div>
+    <p>
+      If you do not configure a server URL, the NSFW scanner is completely inactive —
+      no screenshots are ever taken.
+    </p>
+  </section>
+
+  <!-- 6. Data retention -->
+  <section>
+    <h2><span class="num">6</span> Data retention &amp; deletion</h2>
+    <p>
+      All extension data (blocklist, keywords, settings) is stored locally on your device in
+      <code>chrome.storage.local</code>. You can delete it at any time by:
+    </p>
+    <ul style="margin: 10px 0 0 20px; color: var(--muted); font-size: 14px; line-height: 2;">
+      <li>Removing individual blocked sites or keywords in the Options page</li>
+      <li>Uninstalling the extension (removes all local storage immediately)</li>
+      <li>Disconnecting Google Drive sync and deleting the file from your Drive</li>
+    </ul>
+  </section>
+
+  <!-- 7. Third parties -->
+  <section>
+    <h2><span class="num">7</span> Third-party services</h2>
+    <p>
+      The extension contacts the following external services, only when you explicitly use
+      the relevant optional feature:
+    </p>
+    <ul style="margin: 10px 0 0 20px; color: var(--muted); font-size: 14px; line-height: 2.2;">
+      <li><strong>Google OAuth2 / Google Drive</strong> — only when you connect Drive sync</li>
+      <li><strong>Your configured NSFW server URL</strong> — only when you enable the NSFW scanner</li>
+    </ul>
+    <p style="margin-top: 12px;">
+      No advertising networks, analytics services, or other third parties are contacted under
+      any circumstances.
+    </p>
+  </section>
+
+  <!-- 8. Children -->
+  <section>
+    <h2><span class="num">8</span> Children's privacy</h2>
+    <p>
+      This extension does not knowingly collect any information from children under 13.
+      The extension is a general-purpose website blocking tool with no age-targeted features.
+    </p>
+  </section>
+
+  <!-- 9. Changes -->
+  <section>
+    <h2><span class="num">9</span> Changes to this policy</h2>
+    <p>
+      If this policy changes materially, the updated version will be published at this URL
+      and the "Last updated" date at the top of the page will be revised. Continued use of
+      the extension after changes constitutes acceptance of the updated policy.
+    </p>
+  </section>
+
+  <!-- 10. Contact -->
+  <section>
+    <h2><span class="num">10</span> Contact</h2>
+    <div class="contact-box">
+      <p>
+        Questions about this privacy policy? Open an issue or discussion on the
+        extension's GitHub repository, or contact the developer via the Chrome Web Store
+        listing page.
+      </p>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  © 2025 Website Blocker for Chrome &nbsp;·&nbsp; Privacy Policy &nbsp;·&nbsp;
+  No personal data is collected or sold.
+</footer>
+
+</body>
+</html>
